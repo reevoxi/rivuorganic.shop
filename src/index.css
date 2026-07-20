@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Poppins", "Inter", sans-serif;
+  --font-body: "Inter", "Poppins", sans-serif;
+
+  --color-organic-900: #1B4D1E;
+  --color-organic-800: #205425;
+  --color-organic-700: #2E7D32;
+  --color-organic-600: #388E3C;
+  --color-organic-500: #43A047;
+  --color-organic-400: #66BB6A;
+  --color-organic-300: #8FD08F;
+  --color-organic-200: #B9E3B9;
+  --color-organic-100: #E3F3E3;
+  --color-organic-50: #F1F9F1;
+
+  --color-beige: #F9F8F4;
+  --color-beige-dark: #F1EEE3;
+
+  --shadow-soft: 0 10px 40px -12px rgba(46, 125, 50, 0.18);
+  --shadow-glow: 0 0 0 1px rgba(255,255,255,0.4), 0 20px 50px -15px rgba(46, 125, 50, 0.35);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+  --animate-marquee: marquee 30s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(4deg); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-beige);
+  color: #1C2B1D;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, .font-display {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background: var(--color-organic-400);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-beige);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-organic-400);
+  border-radius: 999px;
+  border: 2px solid var(--color-beige);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.text-gradient {
+  background: linear-gradient(120deg, #2E7D32, #66BB6A);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-padding {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
